@@ -1,0 +1,447 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <title>Sfere Zorb — sfere umane</title>
+  <meta name="description" content="Attività ludiche in sfera trasparente per terreni o acquatiche. Vendita & noleggio, modelli estremo e waterball." />
+  <link rel="icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    :root{
+      --bg:#0b1117;--bg-elev:#0f1722;--card:#101a26;--accent:#26c6da;--accent-2:#6ee7f9;
+      --text:#e6f0ff;--muted:#9fb3c8;--link:#87d8ff;--shadow:0 10px 30px rgba(0,0,0,.25);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+    a{color:var(--link);text-decoration:none}
+    a:hover{opacity:.9}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    .header{position:sticky;top:0;z-index:50;background:rgba(11,17,23,.85);backdrop-filter:saturate(160%) blur(6px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.4px}
+    .brand .logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:inline-block;box-shadow:var(--shadow)}
+    .navlinks{display:flex;gap:14px;flex-wrap:wrap}
+    .navlinks a{padding:8px 12px;border-radius:12px;color:var(--text)}
+    .navlinks a.active,.navlinks a:hover{background:rgba(255,255,255,.06)}
+    .menu-btn{display:none;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--text);padding:8px 10px;border-radius:12px}
+    @media(max-width:820px){
+      .navlinks{display:none;width:100%;flex-direction:column;margin-top:8px}
+      .nav.open .navlinks{display:flex}
+      .menu-btn{display:inline-flex}
+      .nav{flex-wrap:wrap}
+    }
+    .hero{padding:70px 0;background:radial-gradient(1200px 500px at 20% -10%,rgba(38,198,218,.15),transparent 60%),radial-gradient(900px 400px at 120% 10%,rgba(110,231,249,.12),transparent 60%)}
+    .hero h1{font-size:40px;line-height:1.15;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 22px}
+    .badge{display:inline-block;font-size:12px;color:#002028;background:linear-gradient(135deg,var(--accent),var(--accent-2));padding:4px 8px;border-radius:999px;margin-left:6px;font-weight:700}
+    .btn{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#001018;font-weight:700;padding:10px 16px;border-radius:12px;box-shadow:var(--shadow)}
+    .content{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+    @media(max-width:980px){.content{grid-template-columns:1fr}}
+    .prose p{margin:0 0 14px}
+    .prose h2,.prose h3{margin:18px 0 8px}
+    .list{padding-left:18px;margin:6px 0 16px}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.06)}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* === NAVBAR DROPDOWNS (custom) === */
+    .nav .navlinks .dropdown{position:relative}
+    .nav .navlinks .dropdown > a.dd-toggle{display:inline-flex;align-items:center;gap:6px}
+    .nav .navlinks .dropdown > a.dd-toggle::after{content:"▾";font-size:.8em;opacity:.7;transform:translateY(-1px)}
+    .nav .navlinks .dropdown .dropdown-menu{
+      display:none;position:absolute;top:100%;left:0;min-width:260px;z-index:60;
+      background:var(--bg-elev);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:8px;box-shadow:var(--shadow)
+    }
+    .nav .navlinks .dropdown.open .dropdown-menu{display:flex;flex-direction:column}
+    .nav .navlinks .dropdown .dropdown-menu a{padding:8px 10px;border-radius:10px;white-space:nowrap;color:var(--text)}
+    .nav .navlinks .dropdown .dropdown-menu a:hover{background:rgba(255,255,255,.06)}
+    .nav .navlinks > a,.nav .navlinks > .dropdown > a{padding:8px 12px;border-radius:12px}
+    .nav .navlinks > a.active,.nav .navlinks > a:hover,.nav .navlinks > .dropdown > a:hover{background:rgba(255,255,255,.06)}
+    @media(max-width:820px){
+      .nav .navlinks .dropdown .dropdown-menu{position:static;min-width:unset;box-shadow:none;margin-top:6px}
+    }
+
+    /* ===== Optionnel : aside compact (évite la pleine hauteur) ===== */
+    .content{align-items:start}
+    .content > aside{align-self:start;position:sticky;top:24px;max-height:calc(100vh - 24px);overflow:auto}
+    .content > aside .card{padding:12px}
+    .content > aside .card h3{margin:0 0 6px;font-size:1rem}
+    .content > aside .card p{margin:0;font-size:.92rem}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <nav class="nav">
+      <a href="/index.html" class="brand">
+        <span class="logo"></span>
+        <span>DP Inflatables</span><span class="badge">IT</span>
+      </a>
+      <button class="menu-btn" aria-label="Menu">Menu</button>
+      <div class="navlinks">
+        <div class="dropdown">
+          <a href="#" class="dd-toggle" data-dropdown>Gonfiabili a noleggio</a>
+          <div class="dropdown-menu">
+            <a href="/Gonfiabili a noleggio/Gonflagessportifs.html" target="_blank" rel="noreferrer">Gonfiabili sportivi</a>
+            <a href="/Gonfiabili a noleggio/Gonflagesinfantiles.html" target="_blank" rel="noreferrer">Gonfiabili per bambini</a>
+            <a href="/Spheres.html">Sfere</a>
+            <a href="/Dirigibili.html">Dirigibili</a>
+            <a href="/Tende.html">Tende</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a href="#" class="dd-toggle" data-dropdown>Gonfiabili in vendita</a>
+          <div class="dropdown-menu">
+            <a href="/Arches.html">Archi gonfiabili</a>
+            <a href="/Tende.html">Tende gonfiabili</a>
+            <a href="/Gonfiabili in vendita/Bottigliegonfiabili.html" target="_blank" rel="noreferrer">Bottiglie gonfiabili</a>
+            <a href="/Ecrans.html">Schermi cinematografici</a>
+            <a href="/Gonfiabili in vendita/Ballonsstatiques.html" target="_blank" rel="noreferrer">Palloni statici</a>
+            <a href="/Gonfiabili in vendita/Minisgonflagesdesign.html" target="_blank" rel="noreferrer">Mini gonfiabili design</a>
+            <a href="/Mascottes.html">Mascotte pubblicitarie</a>
+            <a href="/Gonfiabili in vendita/GonflagesdeNoel.html" target="_blank" rel="noreferrer">Gonfiabili di Natale</a>
+            <a href="/Dirigibili.html">Dirigibili a elio</a>
+            <a href="/Spheres.html">Sfere a elio</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a href="#" class="dd-toggle" data-dropdown>Più gonfiabili</a>
+          <div class="dropdown-menu">
+            <a href="/Più gonfiabili/TendeLiberte.html" target="_blank" rel="noreferrer">Tende Libertà</a>
+            <a href="/Più gonfiabili/TendeAirone.html" target="_blank" rel="noreferrer">Tende Airone</a>
+            <a href="/Più gonfiabili/Jaimas gonfiabili.html" target="_blank" rel="noreferrer">Jaimas gonfiabili</a>
+            <a href="/Più gonfiabili/TendePagoda.html" target="_blank" rel="noreferrer">Tende Pagoda</a>
+            <a href="/Più gonfiabili/TendeDuplex.html" target="_blank" rel="noreferrer">Tende Duplex</a>
+            <a href="/Più gonfiabili/BoulesZorb.html" target="_blank" rel="noreferrer">Sfere Zorb</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a href="#" class="dd-toggle" data-dropdown>Scenografie Gonfiabili — vendita & noleggio</a>
+          <div class="dropdown-menu">
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Bullesgonflages.html" target="_blank" rel="noreferrer">Bolle gonfiabili</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Architecturegonfiabile.html" target="_blank" rel="noreferrer">Architettura gonfiabile</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Coriandoli.html" target="_blank" rel="noreferrer">Coriandoli</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Draghi.html" target="_blank" rel="noreferrer">Draghi</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Carri.html" target="_blank" rel="noreferrer">Carri</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Fiori.html" target="_blank" rel="noreferrer">Fiori</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Maghi.html" target="_blank" rel="noreferrer">Maghi</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Mondemarin.html" target="_blank" rel="noreferrer">Mondo marino</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Lettresetnuméros.html" target="_blank" rel="noreferrer">Lettere e numeri</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Movimento.html" target="_blank" rel="noreferrer">Movimento</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Planetes.html" target="_blank" rel="noreferrer">Pianeti</a>
+            <a href="/Spheres.html" target="_blank" rel="noreferrer">Sfere</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Vetrine.html" target="_blank" rel="noreferrer">Vetrine</a>
+            <a href="/Scenografie Gonfiabili e vendita & noleggio/Colonnesetcones.html" target="_blank" rel="noreferrer">Colonne e coni</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a href="#" class="dd-toggle" data-dropdown>Dpointgroup.com</a>
+          <div class="dropdown-menu">
+            <a href="http://www.dpointgroup.com" target="_blank" rel="noreferrer">Dpointgroup (sito)</a>
+          </div>
+        </div>
+      </div>
+      <button class="menu-btn" aria-label="Menu">Menu</button>
+    </nav>
+  </div>
+</header>
+
+<table width="100%" cellspacing="0" cellpadding="0" role="presentation" style="border-collapse:collapse;margin:0;padding:0;">
+  <tr>
+    <td height="79" colspan="3" align="center" valign="top" bgcolor="#386989"><div align="center"><img src="/img/inflatables.jpg" alt="gonfiabili" width="779" height="150" /></div></td>
+  </tr>
+</table>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const nav = document.querySelector('.header .nav');
+  if (!nav) return;
+  const menuBtn = nav.querySelector('.menu-btn');
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+  }
+  const toggles = nav.querySelectorAll('[data-dropdown]');
+  toggles.forEach(t => {
+    t.addEventListener('click', (e) => {
+      e.preventDefault();
+      const dd = t.closest('.dropdown');
+      const isOpen = dd.classList.contains('open');
+      nav.querySelectorAll('.dropdown.open').forEach(x => x.classList.remove('open'));
+      dd.classList.toggle('open', !isOpen);
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target)) {
+      nav.querySelectorAll('.dropdown.open').forEach(x => x.classList.remove('open'));
+      nav.classList.remove('open');
+    }
+  });
+});
+</script>
+
+<section class="hero">
+  <div class="container">
+    <span class="badge">Vendita & Noleggio</span>
+    <h1>Sfere Zorb</h1>
+    <p class="small">Sfere umane trasparenti per terreno o acquatiche — modelli estremo & waterball.</p>
+    <a class="btn" href="#contact">Richiedi un preventivo</a>
+  </div>
+</section>
+
+<main class="container" style="margin-top:24px">
+  <div class="content">
+    <article class="prose">
+      <h2>Presentazione</h2>
+      <p><strong>Sfere Zorb / Sfere umane — NOLEGGIO E VENDITA</strong> : tra animazione divertente e supporto promozionale a forte impatto visivo.</p>
+
+      <h2>Modelli</h2>
+      <ul class="list">
+        <li><strong>Estremo</strong> : progettato per scendere da rampe.</li>
+        <li><strong>Waterball / Caminadora</strong> : camminare a terra o muoversi sull'acqua.</li>
+      </ul>
+
+      <h2>Attrezzature & opzioni</h2>
+      <ul class="list">
+        <li>Soffiatori, pompe e compressori adatti</li>
+        <li>Kit di riparazione, manutenzione & stoccaggio</li>
+        <li>Personalizzazione (logo / branding) su richiesta</li>
+      </ul>
+
+      <h2>Qualità & sicurezza</h2>
+      <p>Telo PVC ignifugo M2 ~620 g/m², doppia cucitura rinforzata, certificato del telo e motore disponibile. Garanzia 1 anno.</p>
+    </article>
+
+    <aside class="grid" aria-label="Informazioni rapide">
+      <div class="card"><h3>Accessori</h3><p>Soffiatori, pompe e kit di riparazione.</p></div>
+      <div class="card"><h3>Sicurezza</h3><p>Zip stagna, doppia camera, briefing d'uso.</p></div>
+      <div class="card"><h3>Servizi</h3><p>Trasporto internazionale, montaggio & assistenza.</p></div>
+    </aside>
+  </div>
+
+  <!-- ===== Galleria au format de la page Bulles (grid + cards) ===== -->
+  <section class="prose" style="margin-top:28px">
+    <h2>Galleria</h2>
+    <div class="grid">
+      <figure class="card">
+        <img src="../img/bola1.jpg" alt="Sfera umana — esperienza Zorb" loading="lazy" />
+        <figcaption class="small">Sfera umana — esperienza Zorb</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="../img/bolas.jpg" alt="Varianti di sfere" loading="lazy" />
+        <figcaption class="small">Varianti di sfere</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="../img/bola2.jpg" alt="Sfere gonfiabili — grande formato" loading="lazy" />
+        <figcaption class="small">Esempi di utilizzo</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="../img/bola3.jpg" alt="Bolle gonfiabili per spettacoli" loading="lazy" />
+        <figcaption class="small">Bolle per spettacoli</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="../img/bola_aire.jpg" alt="Soffiatore per mantenimento della pressione" loading="lazy" />
+        <figcaption class="small">Soffiatore di mantenimento</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="../img/motor.jpg" alt="Motore per gonfiabili" loading="lazy" />
+        <figcaption class="small">Motore ad aria continua</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="../img/motorhinchables1.jpg" alt="Motorizzazione & soffiatori — esempi" loading="lazy" />
+        <figcaption class="small">Motorizzazione — esempi</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="../img/burbujas1.jpg" alt="Spettacolo bolla gonfiabile" loading="lazy" />
+        <figcaption class="small">Spettacolo bolla gonfiabile</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="../img/burbujas2.jpg" alt="Bolle per eventi" loading="lazy" />
+        <figcaption class="small">Bolle per eventi</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="../img/burbujas3.jpg" alt="Sfere — usages variés" loading="lazy" />
+        <figcaption class="small">Usi vari</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <hr />
+
+  <section class="prose product-specs" id="contact">
+    <h2>Informazioni & preventivi</h2>
+    <p><strong>Incluso nell'ordine :</strong> sfera + accessori (a seconda del modello) + documentazione d'uso.</p>
+    <p>Contatto : <a href="mailto:info@dpinflatables.com">info@dpinflatables.com</a> — più modelli e prezzi su <a href="http://www.dpinflatables.com" target="_blank" rel="noopener">www.dpinflatables.com</a>.</p>
+  </section>
+
+  <!-- Régions / Villes conservées de la page Zorb -->
+  <section class="regions">
+    <h3>Regioni servite</h3>
+    <p>
+      Lombardia, Lazio, Campania, Sicilia, Veneto, Piemonte, Emilia-Romagna, Puglia, Toscana, Calabria, Sardegna, Liguria, Marche, Abruzzo, Friuli-Venezia Giulia, Trentino-Alto Adige, Umbria, Basilicata, Molise, Valle d'Aosta.
+    </p>
+
+    <h4>Città servite :</h4>
+    <p>
+      Roma, Milano, Napoli, Torino, Palermo, Genova, Bologna, Firenze, Bari, Catania, Venezia, Verona, Messina, Padova, Trieste, Taranto, Brescia, Parma, Prato, Modena, Reggio Calabria, Reggio Emilia, Perugia, Ravenna, Livorno, Cagliari, Foggia, Rimini, Salerno, Ferrara, Sassari, Latina, Giugliano, Monza, Siracusa, Pescara, Bergamo, Trento, Vicenza, Terni, Bolzano, Novara, Piacenza, Ancona, Andria, Arezzo, Udine, Cesena, Lecce, Pesaro, Barletta, Alessandria, La Spezia, Pisa, Catanzaro, Pistoia, Brindisi, Como, Lucca, Massa, Potenza, Cosenza, Caserta e molte altre...
+    </p>
+  </section>
+
+  <footer class="page-footer">
+    <p>
+      <strong>Prodotti e servizi :</strong> castelli gonfiabili, attrazioni per bambini, stand, palloni pubblicitari, stampa digitale,
+      sfere, dirigibili a elio, vendita & noleggio, scivoli, produzione su misura, PVC, progettazione e modelli giganti.
+    </p>
+    <p class="terms"><a href="http://www.dpointgroup.com" target="_blank" rel="noopener">TERMINI E CONDIZIONI</a></p>
+  </footer>
+</main>
+
+<footer>
+  <section class="section background-dark">
+    <div class="line">
+      <div class="margin" style="display:flex; gap:24px; flex-wrap:wrap;">
+
+        <!-- Column 1: Contact, slogan, about -->
+        <div class="s-12 m-12 l-4 footer-column footer-contact" style="flex:1 1 320px; min-width:260px;">
+          <h4 class="text-uppercase text-strong">Contatto</h4>
+
+          <div class="line" aria-hidden="true">
+            <div style="display:inline-block; width:28px; text-align:center; vertical-align:top;">
+              <i class="icon-placepin text-primary text-size-12"></i>
+            </div>
+            <div style="display:inline-block; width:calc(100% - 36px);">
+              <p><strong>Indirizzo :</strong> Carrer Pere IV, 51, Barcelona, Spagna</p>
+            </div>
+          </div>
+
+          <div class="line">
+            <div style="display:inline-block; width:28px; text-align:center; vertical-align:top;">
+              <i class="icon-mail text-primary text-size-12"></i>
+            </div>
+            <div style="display:inline-block; width:calc(100% - 36px);">
+              <p><a href="mailto:info@dpinflatables.com" class="text-primary-hover"><strong>E-mail :</strong> info@dpinflatables.com</a></p>
+            </div>
+          </div>
+
+          <div class="line">
+            <div style="display:inline-block; width:28px; text-align:center; vertical-align:top;">
+              <i class="icon-smartphone text-primary text-size-12"></i>
+            </div>
+            <div style="display:inline-block; width:calc(100% - 36px);">
+              <p><strong>Telefono :</strong> (+34) 902 010 716 o (+34) 625 766 008</p>
+            </div>
+          </div>
+
+          <h4 class="text-uppercase text-strong" style="margin-top:16px;">Il nostro slogan</h4>
+          <p class="text-size-20"><em>« Puntiamo al punto più alto. »</em></p>
+
+          <h4 class="text-uppercase text-strong margin-top-30" style="margin-top:22px;">Chi siamo</h4>
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <a class="image-hover-zoom" href="https://www.dpointgroup.com" target="_blank" rel="noreferrer">
+              <img src="/img/FooterLogo.jpg" alt="Logo DP Inflatables" style="max-width:84px; height:auto; border-radius:4px;">
+            </a>
+            <div style="flex:1">
+              <img src="/img/madeinspain.jpg" alt="Made in Spain" style="max-width:140px; height:auto; display:block; margin-bottom:6px;">
+              <p style="margin:0;">Produciamo prodotti gonfiabili e consegniamo dalla Spagna in tutta Europa e oltre.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Flags & websites -->
+        <div class="s-12 m-12 l-4 footer-column footer-flags" style="flex:0 0 220px; min-width:200px;">
+          <h4 class="text-uppercase text-strong">Siti internazionali</h4>
+          <ul aria-label="Siti per paese">
+            <li><img src="/img/italy.png" alt="Italia"> <a href="https://www.dpinflatables.it" target="_blank" rel="noreferrer">dpinflatables.it</a></li>
+            <li><img src="/img/portugal.png" alt="Portogallo"> <a href="https://www.dpinflatables.info" target="_blank" rel="noreferrer">dpinflatables.info</a></li>
+            <li><img src="/img/usa.png" alt="Stati Uniti"> <a href="https://www.dpinflatables.net" target="_blank" rel="noreferrer">dpinflatables.net</a></li>
+            <li><img src="/img/uk.png" alt="Regno Unito"> <a href="https://www.dpinflatables.net" target="_blank" rel="noreferrer">dpinflatables.net (UK)</a></li>
+            <li><img src="/img/france.png" alt="Francia"> <a href="https://www.dpinflatables.fr" target="_blank" rel="noreferrer">dpinflatables.fr</a></li>
+            <li><img src="/img/spain.png" alt="Spagna"> <a href="https://www.dpinflatables.com" target="_blank" rel="noreferrer">dpinflatables.com</a></li>
+            <li><img src="/img/germany.png" alt="Germania"> <a href="https://www.dpinflatables.de" target="_blank" rel="noreferrer">dpinflatables.de</a></li>
+          </ul>
+          <p style="margin-top:12px; font-size:0.92rem;">Accedi ai siti regionali per informazioni locali e preventivi.</p>
+        </div>
+
+        <!-- Column 3: Social links -->
+        <div class="s-12 m-12 l-4 footer-column footer-social" style="flex:1 1 260px; min-width:220px;">
+          <h4 class="text-uppercase text-strong">Social network</h4>
+
+          <div style="display:flex; align-items:flex-start; gap:10px; margin-top:6px;">
+            <div style="width:36px; text-align:center;"><img src="/img/twitter.png" alt="Twitter" style="width:32px;"></div>
+            <div>
+              <h4 class="text-strong margin-bottom-0" style="margin:0 0 6px 0;">Twitter</h4>
+              <a href="https://twitter.com/danielbukin" target="_blank" rel="noreferrer">https://twitter.com/danielbukin</a>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:10px; margin-top:12px;">
+            <div style="width:36px; text-align:center;"><img src="/img/instagram.png" alt="Instagram" style="width:32px;"></div>
+            <div>
+              <h4 class="text-strong margin-bottom-0" style="margin:0 0 6px 0;">Instagram</h4>
+              <a href="https://www.instagram.com/dpoint_group" target="_blank" rel="noreferrer">https://www.instagram.com/dpoint_group</a>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:10px; margin-top:12px;">
+            <div style="width:36px; text-align:center;"><img src="/img/facebook.png" alt="Facebook" style="width:32px;"></div>
+            <div>
+              <h4 class="text-strong margin-bottom-0" style="margin:0 0 6px 0;">Facebook</h4>
+              <a href="https://www.facebook.com/dpointgroupespana" target="_blank" rel="noreferrer">https://www.facebook.com/dpointgroupespana</a>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:10px; margin-top:12px;">
+            <div style="width:36px; text-align:center;"><img src="/img/linkedIn.png" alt="LinkedIn" style="width:32px;"></div>
+            <div>
+              <h4 class="text-strong margin-bottom-0" style="margin:0 0 6px 0;">LinkedIn</h4>
+              <a href="https://www.linkedin.com/company/dpointgroup" target="_blank" rel="noreferrer">https://www.linkedin.com/company/dpointgroup</a>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:10px; margin-top:12px;">
+            <div style="width:36px; text-align:center;"><img src="/img/skype.png" alt="Skype" style="width:32px;"></div>
+            <div>
+              <h4 class="text-strong margin-bottom-0" style="margin:0 0 6px 0;">Skype</h4>
+              <p style="margin:0;">dpinflatables</p>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:10px; margin-top:12px;">
+            <div style="width:36px; text-align:center;"><img src="/img/youtube.png" alt="YouTube" style="width:32px;"></div>
+            <div>
+              <h4 class="text-strong margin-bottom-0" style="margin:0 0 6px 0;">YouTube</h4>
+              <a href="https://www.youtube.com/user/artisticservices" target="_blank" rel="noreferrer">https://www.youtube.com/user/artisticservices</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="break margin-top-bottom-0" style="border-color: rgba(0, 38, 51, 0.80);">
+
+  <section class="padding background-dark">
+    <div class="line footer-bottom" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="s-12 l-6">
+        <p class="text-size-12" style="margin:0;">Copyright Dpointgroup 2002/2025</p>
+        <p class="text-size-12" style="margin:0;">Modello di Vision Design - graphic zoo</p>
+      </div>
+      <div class="s-12 l-6" style="text-align:right;">
+        <a class="right text-size-12" href="https://github.com/thomasGHub" target="_blank" title="Responsee - lightweight responsive framework" style="text-decoration:none; color:inherit;">Design e integrazione<br> di Dpoint Team</a>
+      </div>
+    </div>
+  </section>
+</footer>
+</body>
+</html>
